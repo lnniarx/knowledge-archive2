@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知識藏 Knowledge Archive</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+        <aside class="sidebar">
+            <h1>知識藏</h1>
+            <p class="brand-subtitle">KNOWLEDGE ARCHIVE</p>
+
+            <nav>
+                <a href="#" class="active">首頁總覽</a>
+                <a href="#">我的知識庫</a>
+                <a href="#">主題分類</a>
+                <a href="#">我的收藏</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                PERSONAL KNOWLEDGE SYSTEM
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <p>MY KNOWLEDGE SPACE</p>
+                <span>個人知識管理平台</span>
+            </header>
+
+            <section class="welcome">
+                <p class="eyebrow">WELCOME TO YOUR ARCHIVE</p>
+                <h2>整理知識，<br>讓每一份靈感都有跡可循。</h2>
+                <p>建立自己的知識系統，收藏、分類與探索值得記錄的內容。</p>
+            </section>
+
+            <section class="statistics">
+                <article class="stat-card">
+                    <span>知識總數</span>
+                    <strong>0</strong>
+                    <small>已收錄的知識</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>主題分類</span>
+                    <strong>0</strong>
+                    <small>建立中的分類</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>我的收藏</span>
+                    <strong>0</strong>
+                    <small>珍藏的重要內容</small>
+                </article>
+            </section>
+
+<!-- ===== 知識庫區域 ===== -->
+<section class="knowledge-section" id="knowledgeSection">
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">EXPLORE YOUR KNOWLEDGE</p>
+            <h3>我的知識庫</h3>
+        </div>
+        <span>KNOWLEDGE LIBRARY</span>
+    </div>
+
+    <div class="search-area">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="搜尋知識標題、內容或標籤..."
+        >
+
+        <select id="categoryFilter">
+            <option value="">全部分類</option>
+        </select>
+    </div>
+<button id="addKnowledgeButton" class="add-button">
+    + 新增知識
+</button>
+<div class="modal-overlay" id="addKnowledgeModal">
+    <div class="modal-content">
+        <button class="modal-close" id="closeAddModal">×</button>
+        <h2>新增知識</h2>
+        <div class="form-group">
+    <label for="knowledgeTitle">知識標題</label>
+    <input
+        type="text"
+        id="knowledgeTitle"
+        placeholder="請輸入知識標題"
+    >
+</div>
+<div class="form-group">
+    <label for="knowledgeCategory">知識分類</label>
+    <select id="knowledgeCategory">
+        <option value="">請選擇分類</option>
+        <option value="圖書資訊學">圖書資訊學</option>
+        <option value="資訊科技">資訊科技</option>
+        <option value="數位典藏">數位典藏</option>
+        <option value="資訊檢索">資訊檢索</option>
+    </select>
+</div>
+<div class="form-group">
+    <label for="knowledgeContent">完整內容</label>
+    <textarea
+        id="knowledgeContent"
+        placeholder="請輸入完整的知識內容"
+        rows="6"
+    ></textarea>
+</div>
+<div class="form-group">
+    <label for="knowledgeTags">知識標籤</label>
+    <input
+        type="text"
+        id="knowledgeTags"
+        placeholder="例如：圖書館、資訊管理"
+    >
+</div>
+<div class="form-group">
+    <label for="knowledgeDescription">知識簡介</label>
+    <textarea
+        id="knowledgeDescription"
+        placeholder="請簡單介紹這項知識"
+        rows="3"
+    ></textarea>
+</div>
+<button id="saveKnowledgeButton" class="add-button">
+    儲存知識
+</button>
+    </div>
+</div>
+    <div class="knowledge-list" id="knowledgeList">
+    </div>
+
+</section>
+
+            <section class="recent-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">YOUR COLLECTION</p>
+                        <h3>最近收錄</h3>
+                    </div>
+                    <span>RECENT RECORDS</span>
+                </div>
+
+                <div class="empty-state">
+                    <h4>還沒有知識紀錄</h4>
+                    <p>開始建立你的第一筆知識資料吧。</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+<!-- ===== 知識詳細資訊視窗 ===== -->
+<div class="modal-overlay" id="knowledgeModal">
+    <div class="modal-content">
+
+        <button class="modal-close" id="closeModal">×</button>
+
+        <span class="category-label" id="detailCategory"></span>
+
+        <h2 id="detailTitle"></h2>
+
+        <div class="detail-divider"></div>
+
+        <p class="detail-description" id="detailDescription"></p>
+
+        <h3>完整內容</h3>
+        <p class="detail-content" id="detailContent"></p>
+
+      <div class="detail-tags" id="detailTags"></div>
+<button id="editKnowledgeButton" class="edit-button">
+    編輯知識
+</button>
+      <button id="favoriteButton" class="favorite-button">
+    ☆ 加入收藏
+</button>
+<button id="deleteKnowledgeButton" class="delete-button">
+    刪除知識
+</button>
+    </div>
+</div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
